@@ -117,7 +117,18 @@ export default function CustomersPage() {
         )}
       </div>
 
-      {editing && <PlanEditorDialog customer={editing} api={api} onClose={() => setEditing(null)} />}
+{editing && (
+  <PlanEditorDialog
+  customer={editing}
+  api={api}
+  onClose={() => setEditing(null)}
+  onSaved={(updatedCustomer) => {
+  setRows((currentRows) =>
+  currentRows.map((row) => (row.id === updatedCustomer.id ? updatedCustomer : row))
+)
+}}
+/>
+)}
     </div>
   )
 }
